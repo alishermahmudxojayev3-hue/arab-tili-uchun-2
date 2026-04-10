@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عربي بيلان — Arab Tili O'rganish</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7730;
+    --navy: #0D1B2A;
+    --navy-mid: #162233;
+    --navy-light: #1E3048;
+    --teal: #1A7A6E;
+    --teal-light: #25A896;
+    --cream: #F5EDD8;
+    --cream-dark: #E8D9B5;
+    --red: #C0392B;
+    --green: #1E8449;
+    --white: #FDFAF3;
+    --shadow: 0 8px 40px rgba(0,0,0,0.4);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(26,122,110,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: backgroundShift 15s ease-in-out infinite;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(201,168,76,0.03) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+    animation: backgroundPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes backgroundShift {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.05); }
+  }
+
+  @keyframes backgroundPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(201,168,76,0.2); }
+    50% { box-shadow: 0 0 30px rgba(201,168,76,0.5); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 0 2rem;
+    background: linear-gradient(180deg, var(--navy) 0%, transparent 100%);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    line-height: 1;
+    direction: rtl;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .logo-sub {
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+  }
+
+  .progress-track {
+    width: 120px;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 0%;
+    box-shadow: 0 0 15px rgba(201,168,76,0.6);
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    animation: slideInDown 0.8s ease-out;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(26,122,110,0.15));
+    border: 2px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.5rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    animation: slideInDown 0.6s ease-out;
+    box-shadow: 0 4px 15px rgba(201,168,76,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .hero-badge:hover {
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    transform: scale(1.05);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1rem;
+    animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--gold-light);
+    direction: rtl;
+    margin-bottom: 1.2rem;
+    opacity: 0.9;
+    animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+    text-shadow: 0 4px 12px rgba(201,168,76,0.2);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(245,237,216,0.7);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+    animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 0 1rem;
+  }
+
+  .nav-tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: rgba(245,237,216,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 10px rgba(201,168,76,0.3);
+  }
+
+  .tab-btn:hover { 
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn.active {
+    color: var(--gold-light);
+  }
+
+  .tab-btn.active::after {
+    left: 10%; right: 10%;
+    box-shadow: 0 0 20px rgba(201,168,76,0.6);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    position: relative;
+    z-index: 5;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  .section { 
+    display: none;
+  }
+  
+  .section.active { 
+    display: block; 
+    animation: fadeUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes fadeUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(40px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-header .arabic-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    direction: rtl;
+    line-height: 1;
+  }
+
+  /* ===== ALPHABET GRID ===== */
+  .alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1rem;
+  }
+
+  .letter-card {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 2px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius);
+    padding: 1.3rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: scaleIn 0.5s ease-out backwards;
+  }
+
+  .letter-card:nth-child(1) { animation-delay: 0.05s; }
+  .letter-card:nth-child(2) { animation-delay: 0.1s; }
+  .letter-card:nth-child(3) { animation-delay: 0.15s; }
+  .letter-card:nth-child(4) { animation-delay: 0.2s; }
+  .letter-card:nth-child(5) { animation-delay: 0.25s; }
+  .letter-card:nth-child(n+6) { animation-delay: 0.3s; }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(26,122,110,0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .letter-card::after {
+    content: '🔊';
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    transform: scale(0.5);
+  }
+
+  .letter-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(201,168,76,0.25);
+  }
+
+  .letter-card:hover::before { opacity: 1; }
+
+  .letter-card:hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .letter-card.learned {
+    border-color: var(--teal-light);
+    background: linear-gradient(135deg, rgba(26,122,110,0.2), rgba(26,122,110,0.05));
+  }
+
+  .letter-card.learned:hover {
+    box-shadow: 0 16px 40px rgba(26,122,110,0.3);
+  }
+
+  .letter-main {
+    font-family: 'Amiri', serif;
+    font-size: 3.5rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 4px 8px rgba(201,168,76,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .letter-card:hover .letter-main {
+    font-size: 4rem;
+    text-shadow: 0 6px 16px rgba(201,168,76,0.4);
+  }
+
+  .letter-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .letter-trans {
+    font-size: 0.72rem;
+    color: rgba(245,237,216,0.5);
+    margin-top: 0.2rem;
+  }
+
+  .letter-forms {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    font-size: 1rem;
+    color: var(--teal-light);
+  }
+
+  .letter-form-label {
+    font-size: 0.6rem;
+    color: rgba(245,237,216,0.35);
+    font-family: 'DM Sans', sans-serif;
+    direction: ltr;
+    margin-bottom: 0.1rem;
+  }
+
+  .learned-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 18px; height: 18px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .letter-card.learned .learned-badge { opacity: 1; }
+
+  /* ===== PHRASES ===== */
+  .phrases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .phrase-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.8), rgba(30,48,72,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    animation: slideInUp 0.6s ease-out backwards;
+  }
+
+  .phrases-grid > .phrase-card:nth-child(1) { animation-delay: 0.1s; }
+  .phrases-grid > .phrase-card:nth-child(2) { animation-delay: 0.15s; }
+  .phrases-grid > .phrase-card:nth-child(n+3) { animation-delay: 0.2s; }
+
+  .phrase-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(201,168,76,0.2);
+  }
+
+  .phrase-category {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .phrase-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .phrase-trans {
+    font-size: 0.85rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    font-style: italic;
+  }
+
+  .phrase-uz {
+    font-size: 0.9rem;
+    color: rgba(245,237,216,0.6);
+  }
+
+  .play-btn {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 32px; height: 32px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--gold);
+    transition: all 0.2s;
+  }
+
+  .play-btn:hover {
+    background: rgba(201,168,76,0.3);
+    transform: scale(1.1);
+  }
+
+  /* ===== NUMBERS ===== */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .number-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.8), rgba(30,48,72,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: scaleIn 0.5s ease-out backwards;
+  }
+
+  .numbers-grid > .number-card:nth-child(n) { animation-delay: calc(0.04s * var(--index, 1)); }
+
+  .number-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px) scale(1.05) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(201,168,76,0.2);
+  }
+
+  .number-digit {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 1;
+  }
+
+  .number-western {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--teal-light);
+    margin: 0.3rem 0;
+  }
+
+  .number-name {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    direction: rtl;
+  }
+
+  .number-uz {
+    font-size: 0.75rem;
+    color: rgba(245,237,216,0.5);
+    margin-top: 0.2rem;
+  }
+
+  /* ===== VOCABULARY ===== */
+  .vocab-categories {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+  }
+
+  .cat-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(245,237,216,0.6);
+    padding: 0.5rem 1.1rem;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .cat-btn:hover { 
+    border-color: var(--gold);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.2);
+  }
+
+  .cat-btn.active {
+    background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(201,168,76,0.15));
+    border-color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    animation: pulse 0.6s ease-out;
+  }
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .vocab-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.7), rgba(30,48,72,0.5));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: slideInUp 0.5s ease-out backwards;
+  }
+
+  .vocab-grid > .vocab-card:nth-child(n) { animation-delay: calc(0.03s * var(--index, 1)); }
+
+  .vocab-card:hover {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, var(--navy-light), rgba(26,122,110,0.2));
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.15);
+  }
+
+  .vocab-emoji { font-size: 1.6rem; flex-shrink: 0; }
+
+  .vocab-texts { flex: 1; min-width: 0; }
+
+  .vocab-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.25rem;
+    color: var(--gold-light);
+    direction: rtl;
+    text-align: right;
+  }
+
+  .vocab-latin { font-size: 0.78rem; color: rgba(245,237,216,0.45); }
+  .vocab-uz { font-size: 0.88rem; color: var(--cream); font-weight: 500; }
+
+  /* ===== QUIZ ===== */
+  .quiz-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .quiz-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.9), rgba(30,48,72,0.7));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: slideInUp 0.6s ease-out;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.1);
+  }
+
+  .quiz-counter {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-question {
+    font-family: 'Amiri', serif;
+    font-size: 4rem;
+    color: var(--gold-light);
+    direction: rtl;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+
+  .quiz-hint {
+    font-size: 0.82rem;
+    color: rgba(245,237,216,0.4);
+    margin-bottom: 2rem;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .quiz-option {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 0.9rem;
+    font-size: 0.95rem;
+    color: var(--cream);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: 'DM Sans', sans-serif;
+    animation: scaleIn 0.4s ease-out backwards;
+  }
+
+  .quiz-options > .quiz-option:nth-child(1) { animation-delay: 0.1s; }
+  .quiz-options > .quiz-option:nth-child(2) { animation-delay: 0.15s; }
+  .quiz-options > .quiz-option:nth-child(3) { animation-delay: 0.2s; }
+  .quiz-options > .quiz-option:nth-child(4) { animation-delay: 0.25s; }
+
+  .quiz-option:hover { 
+    border-color: var(--gold); 
+    background: rgba(201,168,76,0.15);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.1);
+  }
+  .quiz-option.correct { border-color: var(--green); background: rgba(30,132,73,0.2); color: #5dde8c; }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(192,57,43,0.2); color: #ff7b7b; }
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-score {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .score-item { text-align: center; }
+  .score-num { font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .score-num.correct { color: var(--teal-light); }
+  .score-num.wrong { color: #ff7b7b; }
+  .score-label { font-size: 0.75rem; color: rgba(245,237,216,0.5); }
+
+  .quiz-next-btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 12px;
+    padding: 0.9rem 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .quiz-next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,0.3); }
+
+  /* ===== GRAMMAR ===== */
+  .grammar-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .grammar-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.8), rgba(30,48,72,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideInUp 0.6s ease-out backwards;
+  }
+
+  .grammar-section > .grammar-card:nth-child(1) { animation-delay: 0.1s; }
+  .grammar-section > .grammar-card:nth-child(2) { animation-delay: 0.15s; }
+  .grammar-section > .grammar-card:nth-child(n+3) { animation-delay: 0.2s; }
+
+  .grammar-card:hover { border-color: rgba(201,168,76,0.35); }
+
+  .grammar-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .grammar-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .grammar-desc {
+    font-size: 0.88rem;
+    color: rgba(245,237,216,0.6);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .grammar-example {
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+  }
+
+  .grammar-arabic-ex {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 0.3rem;
+  }
+
+  .grammar-uz-ex { font-size: 0.82rem; color: rgba(245,237,216,0.55); }
+
+  /* ===== DECORATIVE DIVIDER ===== */
+  .ornament {
+    text-align: center;
+    margin: 2rem 0 2.5rem;
+    color: var(--gold-dark);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    letter-spacing: 0.8rem;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+
+  .ornament:hover {
+    opacity: 1;
+    animation: spin 3s linear infinite;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    .phrases-grid { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(150px);
+    background: linear-gradient(135deg, var(--navy-light), rgba(26,122,110,0.2));
+    border: 2px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    direction: rtl;
+    padding: 1rem 2.5rem;
+    border-radius: 99px;
+    z-index: 999;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .toast::before {
+    content: '✓';
+    margin-right: 0.5rem;
+  }
+
+  .toast.show { 
+    transform: translateX(-50%) translateY(0);
+    animation: bounce 0.5s ease-out;
+  }
+
+  /* ===== TIPS BOX ===== */
+  .tip-box {
+    background: rgba(26,122,110,0.1);
+    border: 1px solid rgba(37,168,150,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    font-size: 0.88rem;
+    color: rgba(245,237,216,0.75);
+    line-height: 1.6;
+  }
+
+  .tip-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ===== ALPHABET MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: linear-gradient(135deg, var(--navy-mid), rgba(30,48,72,0.8));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .modal-overlay.open .modal { 
+    transform: scale(1) perspective(1200px);
+    animation: pulse 0.5s ease-out;
+  }
+
+  .modal-letter {
+    font-family: 'Amiri', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    direction: rtl;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-trans { font-size: 0.9rem; color: var(--teal-light); margin-bottom: 1.5rem; }
+
+  .modal-forms-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    direction: rtl;
+  }
+
+  .modal-form-cell {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 0.6rem;
+    text-align: center;
+  }
+
+  .modal-form-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+  }
+
+  .modal-form-label {
+    font-size: 0.6rem;
+    color: rgba(245,237,216,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  .modal-desc {
+    font-size: 0.85rem;
+    color: rgba(245,237,216,0.6);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none; border-radius: 10px;
+    padding: 0.7rem 1.8rem;
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--navy); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  .btn-primary:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 10px 30px rgba(201,168,76,0.5);
+    animation: glow 0.6s ease-in-out;
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.7rem 1.8rem;
+    font-size: 0.9rem;
+    color: var(--cream); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.3); }
+
+  /* ===== DIALOGS ===== */
+  .dialog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .dialog-card {
+    background: linear-gradient(135deg, rgba(22,34,51,0.8), rgba(30,48,72,0.6));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideInUp 0.6s ease-out backwards;
+  }
+
+  .dialog-grid > .dialog-card:nth-child(1) { animation-delay: 0.1s; }
+  .dialog-grid > .dialog-card:nth-child(2) { animation-delay: 0.15s; }
+  .dialog-grid > .dialog-card:nth-child(n+3) { animation-delay: 0.2s; }
+
+  .dialog-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.15);
+  }
+
+  .dialog-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .dialog-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .dialog-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .dialog-line {
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+  }
+
+  .dialog-speaker {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+
+  .dialog-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 0.2rem;
+  }
+
+  .dialog-uz {
+    font-size: 0.82rem;
+    color: rgba(245,237,216,0.6);
+  }
+
+  .play-audio {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.8rem;
+    display: inline-block;
+  }
+
+  .play-audio:hover {
+    background: rgba(201,168,76,0.3);
+    transform: scale(1.05);
+  }
+
+  /* ===== MEDIA GALLERY ===== */
+  .media-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .media-item {
+    background: linear-gradient(135deg, rgba(22,34,51,0.9), rgba(30,48,72,0.7));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideInUp 0.6s ease-out backwards;
+  }
+
+  .media-gallery > .media-item:nth-child(1) { animation-delay: 0.1s; }
+  .media-gallery > .media-item:nth-child(2) { animation-delay: 0.15s; }
+  .media-gallery > .media-item:nth-child(n+3) { animation-delay: 0.2s; }
+
+  .media-item:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(201,168,76,0.2);
+  }
+
+  .media-thumbnail {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .media-info {
+    padding: 1.2rem;
+  }
+
+  .media-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .media-title {
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .media-duration {
+    font-size: 0.82rem;
+    color: rgba(245,237,216,0.5);
+    margin-bottom: 0.8rem;
+  }
+
+  .media-play {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem;
+    color: var(--navy);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .media-play:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-arabic">ع</div>
+      <div class="logo-text">
+        <div class="logo-title">Arabiy Tili</div>
+        <div class="logo-sub">O'rganish Platformasi</div>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <span id="progressLabel">0% o'rganildi</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">✦ Boshlang'ich daraja ✦</div>
+  <h1>Arab tilini <span>o'rganing</span></h1>
+  <div class="hero-arabic">تعلّم اللغة العربية</div>
+  <p>Harflardan boshlab, so'zlar va gaplargacha — to'liq Arab tili kursi sizni kutmoqda.</p>
+</div>
+
+<!-- Nav Tabs -->
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="showSection('alphabet')">🔤 Harflar</button>
+    <button class="tab-btn" onclick="showSection('phrases')">💬 Iboralar</button>
+    <button class="tab-btn" onclick="showSection('numbers')">🔢 Raqamlar</button>
+    <button class="tab-btn" onclick="showSection('vocab')">📚 Lug'at</button>
+    <button class="tab-btn" onclick="showSection('grammar')">📖 Grammatika</button>
+    <button class="tab-btn" onclick="showSection('dialog')">🎬 Suhbatlar</button>
+  </div>
+</nav>
+
+<!-- Main -->
+<main>
+
+  <!-- ====== ALPHABET ====== -->
+  <section class="section active" id="alphabet">
+    <div class="section-header">
+      <h2>Arab Alifbosi</h2>
+      <div class="arabic-title">الحروف الأبجدية</div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div>Arab tili <strong>o'ngdan chapga</strong> yoziladi. Harfni bosing — batafsil ma'lumot oling. O'rgangandan keyin yashil belgi qo'yish uchun ikki marta bosing.</div>
+    </div>
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+    <div class="ornament">❧ ✦ ❧</div>
+  </section>
+
+  <!-- ====== PHRASES ====== -->
+  <section class="section" id="phrases">
+    <div class="section-header">
+      <h2>Kundalik Iboralar</h2>
+      <div class="arabic-title">العبارات اليومية</div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🗣️</span>
+      <div>Kartani bosing va iborani ovoz chiqarib takrorlang. Talaffuzni mashq qiling!</div>
+    </div>
+    <div class="phrases-grid" id="phrasesGrid"></div>
+  </section>
+
+  <!-- ====== NUMBERS ====== -->
+  <section class="section" id="numbers">
+    <div class="section-header">
+      <h2>Raqamlar (0-1000)</h2>
+      <div class="arabic-title">الأرقام</div>
+    </div>
+    <div class="tip-box">
+      <span class="tip-icon">🔢</span>
+      <div>Arab raqamlari ham o'ngdan chapga yoziladi. Zamonaviy raqamlar (0-9) aslida arab raqamlaridan kelib chiqqan! Raqamni bosing va talaffuzni eshiting.</div>
+    </div>
+    <div class="numbers-grid" id="numbersGrid"></div>
+  </section>
+
+  <!-- ====== VOCAB ====== -->
+  <section class="section" id="vocab">
+    <div class="section-header">
+      <h2>So'z Boyligi</h2>
+      <div class="arabic-title">المفردات</div>
+    </div>
+    <div class="vocab-categories" id="vocabCats"></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- ====== GRAMMAR ====== -->
+  <section class="section" id="grammar">
+    <div class="section-header">
+      <h2>Grammatika</h2>
+      <div class="arabic-title">القواعد</div>
+    </div>
+    <div class="grammar-section" id="grammarSection"></div>
+  </section>
+
+  <!-- ====== DIALOGS ====== -->
+  <section class="section" id="dialog">
+    <div class="section-header">
+      <h2>Suhbatlar va Vaziyatlar</h2>
+      <div class="arabic-title">الحوارات والمواقف</div>
+    </div>
+    <div class="dialog-grid" id="dialogGrid"></div>
+  </section>
+
+
+
+</main>
+
+<!-- Letter Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-letter" id="modalLetter">ب</div>
+    <div class="modal-name" id="modalName">Ba</div>
+    <div class="modal-trans" id="modalTrans">Talaffuz: /b/</div>
+    <div class="modal-forms-row" id="modalForms"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="modalLearnBtn" onclick="markLearned()">✓ O'rganildi</button>
+      <button class="btn-secondary" onclick="closeModalDirect()">Yopish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================
+// DATA
+// ============================
+
+const letters = [
+  { letter:'ا', name:'Alif', trans:'/a, ā/', iso:'alif', forms:['ا','ا','ا','ا'], desc:'Alifboning birinchi harfi. U alifbo boshlanishini bildiradi va cho\'ziq "a" tovushini ifodalaydi.' },
+  { letter:'ب', name:'Ba', trans:'/b/', iso:'bā', forms:['بـ','ـبـ','ـب','ب'], desc:'"B" tovushi. O\'zbek "b" harfiga to\'liq mos keladi.' },
+  { letter:'ت', name:'Ta', trans:'/t/', iso:'tā', forms:['تـ','ـتـ','ـت','ت'], desc:'"T" tovushi. O\'zbek "t" harfiga o\'xshash.' },
+  { letter:'ث', name:'Tha', trans:'/θ/', iso:'ṯā', forms:['ثـ','ـثـ','ـث','ث'], desc:'Inglizcha "th" (think) kabi talaffuz qilinadi. Ko\'pchilik arab lahjalarida "s" yoki "t" deyiladi.' },
+  { letter:'ج', name:'Jim', trans:'/dʒ/', iso:'jīm', forms:['جـ','ـجـ','ـج','ج'], desc:'"J" tovushi. O\'zbek "j" harfiga mos keladi.' },
+  { letter:'ح', name:'Ha', trans:'/ħ/', iso:'ḥā', forms:['حـ','ـحـ','ـح','ح'], desc:'Tomoqdan chiqariladigan kuchli "h" tovushi. O\'zbekchada bu tovush yo\'q.' },
+  { letter:'خ', name:'Kha', trans:'/x/', iso:'ḫā', forms:['خـ','ـخـ','ـخ','خ'], desc:'O\'zbek "x" harfiga o\'xshash, lekin tomoqdan chiqadi. Rus "х" (xolodilnik) kabi.' },
+  { letter:'د', name:'Dal', trans:'/d/', iso:'dāl', forms:['د','ـد','ـد','د'], desc:'"D" tovushi. Faqat oldingi harf bilan birikadi.' },
+  { letter:'ذ', name:'Dzal', trans:'/ð/', iso:'ḏāl', forms:['ذ','ـذ','ـذ','ذ'], desc:'Inglizcha "th" (this) kabi talaffuz qilinadi.' },
+  { letter:'ر', name:'Ra', trans:'/r/', iso:'rā', forms:['ر','ـر','ـر','ر'], desc:'"R" tovushi, biroz tebranib aytiladi. Faqat oldingi harf bilan birikadi.' },
+  { letter:'ز', name:'Zayn', trans:'/z/', iso:'zayn', forms:['ز','ـز','ـز','ز'], desc:'"Z" tovushi. O\'zbek "z" harfiga mos.' },
+  { letter:'س', name:'Sin', trans:'/s/', iso:'sīn', forms:['سـ','ـسـ','ـس','س'], desc:'"S" tovushi. O\'zbek "s" harfiga mos.' },
+  { letter:'ش', name:'Shin', trans:'/ʃ/', iso:'šīn', forms:['شـ','ـشـ','ـش','ش'], desc:'"Sh" tovushi. O\'zbek "sh" harfiga mos.' },
+  { letter:'ص', name:'Sod', trans:'/sˁ/', iso:'ṣād', forms:['صـ','ـصـ','ـص','ص'], desc:'Og\'zir "S" — til orqaga tortilgan holda aytiladi. O\'zbekchada yo\'q.' },
+  { letter:'ض', name:'Dod', trans:'/dˁ/', iso:'ḍād', forms:['ضـ','ـضـ','ـض','ض'], desc:'Og\'ir "D" — arabcha xusus tovushi. "Arablarga xos harf" deyiladi.' },
+  { letter:'ط', name:'To', trans:'/tˁ/', iso:'ṭā', forms:['طـ','ـطـ','ـط','ط'], desc:'Og\'ir "T" — til orqaga tortilgan. O\'zbekchada yo\'q.' },
+  { letter:'ظ', name:'Dzo', trans:'/ðˁ/', iso:'ẓā', forms:['ظـ','ـظـ','ـظ','ظ'], desc:'Og\'ir "Dz" tovushi. Juda kam so\'zlarda uchraydi.' },
+  { letter:'ع', name:'Ayn', trans:'/ʕ/', iso:'ʿayn', forms:['عـ','ـعـ','ـع','ع'], desc:'Arabchaning o\'ziga xos harfi — hiqildoqdan chiqariladigan tovush. O\'zbekcha "a" tovushiga biroz o\'xshash.' },
+  { letter:'غ', name:'Gayn', trans:'/ɣ/', iso:'ġayn', forms:['غـ','ـغـ','ـغ','غ'], desc:'Tovuqli "G" — tomoqdan chiqadi. Frantsuzcha "r" (Paris) kabi.' },
+  { letter:'ف', name:'Fa', trans:'/f/', iso:'fā', forms:['فـ','ـفـ','ـف','ف'], desc:'"F" tovushi. O\'zbek "f" harfiga mos.' },
+  { letter:'ق', name:'Qof', trans:'/q/', iso:'qāf', forms:['قـ','ـقـ','ـق','ق'], desc:'Tomoq "Q" — chuqurdan chiqadi. O\'zbek "q" harfiga mos.' },
+  { letter:'ك', name:'Kaf', trans:'/k/', iso:'kāf', forms:['كـ','ـكـ','ـك','ك'], desc:'"K" tovushi. O\'zbek "k" harfiga mos.' },
+  { letter:'ل', name:'Lam', trans:'/l/', iso:'lām', forms:['لـ','ـلـ','ـل','ل'], desc:'"L" tovushi. O\'zbek "l" harfiga mos.' },
+  { letter:'م', name:'Mim', trans:'/m/', iso:'mīm', forms:['مـ','ـمـ','ـم','م'], desc:'"M" tovushi. O\'zbek "m" harfiga mos.' },
+  { letter:'ن', name:'Nun', trans:'/n/', iso:'nūn', forms:['نـ','ـنـ','ـن','ن'], desc:'"N" tovushi. O\'zbek "n" harfiga mos.' },
+  { letter:'ه', name:'Ha', trans:'/h/', iso:'hā', forms:['هـ','ـهـ','ـه','ه'], desc:'Yengil "H" — nafas bilan aytiladi. O\'zbek "h" harfiga mos.' },
+  { letter:'و', name:'Vav', trans:'/w, uː/', iso:'wāw', forms:['و','ـو','ـو','و'], desc:'"V/W" tovushi yoki cho\'ziq "u". Faqat oldingi harf bilan birikadi.' },
+  { letter:'ي', name:'Ya', trans:'/j, iː/', iso:'yā', forms:['يـ','ـيـ','ـي','ي'], desc:'"Y" tovushi yoki cho\'ziq "i". O\'zbek "y" harfiga mos.' },
+];
+
+const phrases = [
+  { cat:'Salomlashish', ar:'السَّلَامُ عَلَيْكُمْ', trans:"As-salāmu ʿalaykum", uz:'Assalomu alaykum' },
+  { cat:'Salomlashish', ar:'وَعَلَيْكُمُ السَّلَامُ', trans:"Wa ʿalaykumu s-salām", uz:'Va alaykum assalom' },
+  { cat:'Salomlashish', ar:'أَهْلاً وَسَهْلاً', trans:"Ahlan wa sahlan", uz:'Xush kelibsiz!' },
+  { cat:'Salomlashish', ar:'مَرْحَبًا', trans:"Marhaban", uz:'Salom / Xush kelibsiz' },
+  { cat:'Salomlashish', ar:'كَيْفَ حَالُكَ؟', trans:"Kayfa ḥāluk?", uz:'Ahvolingiz qanday?' },
+  { cat:'Salomlashish', ar:'بِخَيْرٍ، شُكْرًا', trans:"Bi-khayr, shukran", uz:'Yaxshi, rahmat' },
+  { cat:'Odob', ar:'مِنْ فَضْلِكَ', trans:"Min fadlik", uz:'Iltimos' },
+  { cat:'Odob', ar:'شُكْرًا جَزِيلاً', trans:"Shukran jazīlan", uz:'Ko\'p rahmat' },
+  { cat:'Odob', ar:'عَفْوًا', trans:"ʿAfwan", uz:'Marhamat / Kechirasiz' },
+  { cat:'Odob', ar:'آسِف', trans:"Āsif", uz:'Kechirasiz / Uzr' },
+  { cat:'Savol', ar:'مَا اسْمُكَ؟', trans:"Mā ismuk?", uz:'Ismingiz nima?' },
+  { cat:'Savol', ar:'مِنْ أَيْنَ أَنْتَ؟', trans:"Min ayna anta?", uz:'Qayerdansiz?' },
+  { cat:'Savol', ar:'كَمْ يَكْلِفُ هَذَا؟', trans:"Kam yaklifu hāḏā?", uz:'Bu qancha turadi?' },
+  { cat:'Savol', ar:'أَيْنَ الْمَسْجِد؟', trans:"Ayna l-masjid?", uz:'Masjid qayerda?' },
+  { cat:'Kundalik', ar:'إِنْ شَاءَ اللَّه', trans:"In sha' Allah", uz:"Xudo xohlasa / Inshoalloh" },
+  { cat:'Kundalik', ar:'مَاشَاءَ اللَّه', trans:"Mā shā' Allah", uz:'Ajoyib! (Maqtov)' },
+  { cat:'Kundalik', ar:'بِسْمِ اللَّه', trans:"Bismi Llāh", uz:"Bismilloh (ish boshlashda)" },
+  { cat:'Kundalik', ar:'الْحَمْدُ لِلَّه', trans:"Al-ḥamdu li-Llāh", uz:'Alhamdulloh (minnatdorlik)' },
+  { cat:'Xayrlashish', ar:'مَعَ السَّلَامَة', trans:"Maʿa s-salāma", uz:'Xayr / Sog\'lik bilan' },
+  { cat:'Xayrlashish', ar:'إِلَى اللِّقَاء', trans:"Ilā l-liqāʾ", uz:'Ko\'rishguncha' },
+  { cat:'Xayrlashish', ar:'لَيْلَة سَعِيدَة', trans:"Layla saʿīda", uz:'Yaxshi tun' },
+  { cat:'Xayrlashish', ar:'صَبَاح الْخَيْر', trans:"Ṣabāḥu l-khayr", uz:'Xayrli tong' },
+];
+
+const numbers = [
+  { ar:'٠', name:'Sifr', uz:'Nol', n:0 },
+  { ar:'١', name:'Wāḥid', uz:'Bir', n:1 },
+  { ar:'٢', name:'Ithnayn', uz:'Ikki', n:2 },
+  { ar:'٣', name:'Thalātha', uz:'Uch', n:3 },
+  { ar:'٤', name:'Arbaʿa', uz:'To\'rt', n:4 },
+  { ar:'٥', name:'Khamsa', uz:'Besh', n:5 },
+  { ar:'٦', name:'Sitta', uz:'Olti', n:6 },
+  { ar:'٧', name:'Sabʿa', uz:'Yetti', n:7 },
+  { ar:'٨', name:'Thamāniya', uz:'Sakkiz', n:8 },
+  { ar:'٩', name:'Tisʿa', uz:'To\'qqiz', n:9 },
+  { ar:'١٠', name:'ʿAshara', uz:'O\'n', n:10 },
+  { ar:'١١', name:'Aḥada ʿashar', uz:'O\'n bir', n:11 },
+  { ar:'١٢', name:'Ithnā ʿashar', uz:'O\'n ikki', n:12 },
+  { ar:'١٣', name:'Thalatha ʿashar', uz:'O\'n uch', n:13 },
+  { ar:'١٤', name:'Arbaʿa ʿashar', uz:'O\'n to\'rt', n:14 },
+  { ar:'١٥', name:'Khamsa ʿashar', uz:'O\'n besh', n:15 },
+  { ar:'١٦', name:'Sitta ʿashar', uz:'O\'n olti', n:16 },
+  { ar:'١٧', name:'Sabʿa ʿashar', uz:'O\'n yetti', n:17 },
+  { ar:'١٨', name:'Thamāniya ʿashar', uz:'O\'n sakkiz', n:18 },
+  { ar:'١٩', name:'Tisʿa ʿashar', uz:'O\'n to\'qqiz', n:19 },
+  { ar:'٢٠', name:'ʿIshrūn', uz:'Yigirma', n:20 },
+  { ar:'٢١', name:'Wāḥid wa-ʿIshrūn', uz:'Yigirma bir', n:21 },
+  { ar:'٢٢', name:'Ithnayn wa-ʿIshrūn', uz:'Yigirma ikki', n:22 },
+  { ar:'٢٣', name:'Thalātha wa-ʿIshrūn', uz:'Yigirma uch', n:23 },
+  { ar:'٢٤', name:'Arbaʿa wa-ʿIshrūn', uz:'Yigirma to\'rt', n:24 },
+  { ar:'٢٥', name:'Khamsa wa-ʿIshrūn', uz:'Yigirma besh', n:25 },
+  { ar:'٢٦', name:'Sitta wa-ʿIshrūn', uz:'Yigirma olti', n:26 },
+  { ar:'٢٧', name:'Sabʿa wa-ʿIshrūn', uz:'Yigirma yetti', n:27 },
+  { ar:'٢٨', name:'Thamāniya wa-ʿIshrūn', uz:'Yigirma sakkiz', n:28 },
+  { ar:'٢٩', name:'Tisʿa wa-ʿIshrūn', uz:'Yigirma to\'qqiz', n:29 },
+  { ar:'٣٠', name:'Thalāthūn', uz:'O\'ttiz', n:30 },
+  { ar:'٣١', name:'Wāḥid wa-Thalāthūn', uz:'O\'ttiz bir', n:31 },
+  { ar:'٣٢', name:'Ithnayn wa-Thalāthūn', uz:'O\'ttiz ikki', n:32 },
+  { ar:'٣٣', name:'Thalātha wa-Thalāthūn', uz:'O\'ttiz uch', n:33 },
+  { ar:'٣٤', name:'Arbaʿa wa-Thalāthūn', uz:'O\'ttiz to\'rt', n:34 },
+  { ar:'٣٥', name:'Khamsa wa-Thalāthūn', uz:'O\'ttiz besh', n:35 },
+  { ar:'٣٦', name:'Sitta wa-Thalāthūn', uz:'O\'ttiz olti', n:36 },
+  { ar:'٣٧', name:'Sabʿa wa-Thalāthūn', uz:'O\'ttiz yetti', n:37 },
+  { ar:'٣٨', name:'Thamāniya wa-Thalāthūn', uz:'O\'ttiz sakkiz', n:38 },
+  { ar:'٣٩', name:'Tisʿa wa-Thalāthūn', uz:'O\'ttiz to\'qqiz', n:39 },
+  { ar:'٤٠', name:'Arbaʿūn', uz:'Qirq', n:40 },
+  { ar:'٤١', name:'Wāḥid wa-Arbaʿūn', uz:'Qirq bir', n:41 },
+  { ar:'٤٢', name:'Ithnayn wa-Arbaʿūn', uz:'Qirq ikki', n:42 },
+  { ar:'٤٣', name:'Thalātha wa-Arbaʿūn', uz:'Qirq uch', n:43 },
+  { ar:'٤٤', name:'Arbaʿa wa-Arbaʿūn', uz:'Qirq to\'rt', n:44 },
+  { ar:'٤٥', name:'Khamsa wa-Arbaʿūn', uz:'Qirq besh', n:45 },
+  { ar:'٤٦', name:'Sitta wa-Arbaʿūn', uz:'Qirq olti', n:46 },
+  { ar:'٤٧', name:'Sabʿa wa-Arbaʿūn', uz:'Qirq yetti', n:47 },
+  { ar:'٤٨', name:'Thamāniya wa-Arbaʿūn', uz:'Qirq sakkiz', n:48 },
+  { ar:'٤٩', name:'Tisʿa wa-Arbaʿūn', uz:'Qirq to\'qqiz', n:49 },
+  { ar:'٥٠', name:'Khamsūn', uz:'Ellik', n:50 },
+  { ar:'٥١', name:'Wāḥid wa-Khamsūn', uz:'Ellik bir', n:51 },
+  { ar:'٥٢', name:'Ithnayn wa-Khamsūn', uz:'Ellik ikki', n:52 },
+  { ar:'٥٣', name:'Thalātha wa-Khamsūn', uz:'Ellik uch', n:53 },
+  { ar:'٥٤', name:'Arbaʿa wa-Khamsūn', uz:'Ellik to\'rt', n:54 },
+  { ar:'٥٥', name:'Khamsa wa-Khamsūn', uz:'Ellik besh', n:55 },
+  { ar:'٥٦', name:'Sitta wa-Khamsūn', uz:'Ellik olti', n:56 },
+  { ar:'٥٧', name:'Sabʿa wa-Khamsūn', uz:'Ellik yetti', n:57 },
+  { ar:'٥٨', name:'Thamāniya wa-Khamsūn', uz:'Ellik sakkiz', n:58 },
+  { ar:'٥٩', name:'Tisʿa wa-Khamsūn', uz:'Ellik to\'qqiz', n:59 },
+  { ar:'٦٠', name:'Sittūn', uz:'Oltmish', n:60 },
+  { ar:'٦١', name:'Wāḥid wa-Sittūn', uz:'Oltmish bir', n:61 },
+  { ar:'٦٢', name:'Ithnayn wa-Sittūn', uz:'Oltmish ikki', n:62 },
+  { ar:'٦٣', name:'Thalātha wa-Sittūn', uz:'Oltmish uch', n:63 },
+  { ar:'٦٤', name:'Arbaʿa wa-Sittūn', uz:'Oltmish to\'rt', n:64 },
+  { ar:'٦٥', name:'Khamsa wa-Sittūn', uz:'Oltmish besh', n:65 },
+  { ar:'٦٦', name:'Sitta wa-Sittūn', uz:'Oltmish olti', n:66 },
+  { ar:'٦٧', name:'Sabʿa wa-Sittūn', uz:'Oltmish yetti', n:67 },
+  { ar:'٦٨', name:'Thamāniya wa-Sittūn', uz:'Oltmish sakkiz', n:68 },
+  { ar:'٦٩', name:'Tisʿa wa-Sittūn', uz:'Oltmish to\'qqiz', n:69 },
+  { ar:'٧٠', name:'Sabʿūn', uz:'Yetmish', n:70 },
+  { ar:'٧١', name:'Wāḥid wa-Sabʿūn', uz:'Yetmish bir', n:71 },
+  { ar:'٧٢', name:'Ithnayn wa-Sabʿūn', uz:'Yetmish ikki', n:72 },
+  { ar:'٧٣', name:'Thalātha wa-Sabʿūn', uz:'Yetmish uch', n:73 },
+  { ar:'٧٤', name:'Arbaʿa wa-Sabʿūn', uz:'Yetmish to\'rt', n:74 },
+  { ar:'٧٥', name:'Khamsa wa-Sabʿūn', uz:'Yetmish besh', n:75 },
+  { ar:'٧٦', name:'Sitta wa-Sabʿūn', uz:'Yetmish olti', n:76 },
+  { ar:'٧٧', name:'Sabʿa wa-Sabʿūn', uz:'Yetmish yetti', n:77 },
+  { ar:'٧٨', name:'Thamāniya wa-Sabʿūn', uz:'Yetmish sakkiz', n:78 },
+  { ar:'٧٩', name:'Tisʿa wa-Sabʿūn', uz:'Yetmish to\'qqiz', n:79 },
+  { ar:'٨٠', name:'Thamānūn', uz:'Sakson', n:80 },
+  { ar:'٨١', name:'Wāḥid wa-Thamānūn', uz:'Sakson bir', n:81 },
+  { ar:'٨٢', name:'Ithnayn wa-Thamānūn', uz:'Sakson ikki', n:82 },
+  { ar:'٨٣', name:'Thalātha wa-Thamānūn', uz:'Sakson uch', n:83 },
+  { ar:'٨٤', name:'Arbaʿa wa-Thamānūn', uz:'Sakson to\'rt', n:84 },
+  { ar:'٨٥', name:'Khamsa wa-Thamānūn', uz:'Sakson besh', n:85 },
+  { ar:'٨٦', name:'Sitta wa-Thamānūn', uz:'Sakson olti', n:86 },
+  { ar:'٨٧', name:'Sabʿa wa-Thamānūn', uz:'Sakson yetti', n:87 },
+  { ar:'٨٨', name:'Thamāniya wa-Thamānūn', uz:'Sakson sakkiz', n:88 },
+  { ar:'٨٩', name:'Tisʿa wa-Thamānūn', uz:'Sakson to\'qqiz', n:89 },
+  { ar:'٩٠', name:'Tisʿūn', uz:'To\'qson', n:90 },
+  { ar:'٩١', name:'Wāḥid wa-Tisʿūn', uz:'To\'qson bir', n:91 },
+  { ar:'٩٢', name:'Ithnayn wa-Tisʿūn', uz:'To\'qson ikki', n:92 },
+  { ar:'٩٣', name:'Thalātha wa-Tisʿūn', uz:'To\'qson uch', n:93 },
+  { ar:'٩٤', name:'Arbaʿa wa-Tisʿūn', uz:'To\'qson to\'rt', n:94 },
+  { ar:'٩٥', name:'Khamsa wa-Tisʿūn', uz:'To\'qson besh', n:95 },
+  { ar:'٩٦', name:'Sitta wa-Tisʿūn', uz:'To\'qson olti', n:96 },
+  { ar:'٩٧', name:'Sabʿa wa-Tisʿūn', uz:'To\'qson yetti', n:97 },
+  { ar:'٩٨', name:'Thamāniya wa-Tisʿūn', uz:'To\'qson sakkiz', n:98 },
+  { ar:'٩٩', name:'Tisʿa wa-Tisʿūn', uz:'To\'qson to\'qqiz', n:99 },
+  { ar:'١٠٠', name:'Miʾa', uz:'Yuz', n:100 },
+  { ar:'١٠١', name:'Miʾa wa-Wāḥid', uz:'Yuz bir', n:101 },
+  { ar:'١٠٢', name:'Miʾa wa-Ithnayn', uz:'Yuz ikki', n:102 },
+  { ar:'١٥٠', name:'Miʾa wa-Khamsūn', uz:'Yuz ellik', n:150 },
+  { ar:'٢٠٠', name:'Miʾatayn', uz:'Ikki yuz', n:200 },
+  { ar:'٣٠٠', name:'Thalāthumiʾa', uz:'Uch yuz', n:300 },
+  { ar:'٤٠٠', name:'Arbaʿumiʾa', uz:'To\'rt yuz', n:400 },
+  { ar:'٥٠٠', name:'Khamsomiʾa', uz:'Besh yuz', n:500 },
+  { ar:'٦٠٠', name:'Sittomi\'a', uz:'Olti yuz', n:600 },
+  { ar:'٧٠٠', name:'Sabʿomiʾa', uz:'Yetti yuz', n:700 },
+  { ar:'٨٠٠', name:'Thamānumiʾa', uz:'Sakkiz yuz', n:800 },
+  { ar:'٩٠٠', name:'Tisʿumiʾa', uz:'To\'qqiz yuz', n:900 },
+  { ar:'١٠٠٠', name:'Alf', uz:'Ming', n:1000 },
+];
+
+const vocab = {
+  'Oila 👨‍👩‍👧': [
+    { emoji:'👨', ar:'أَب', lat:"ab", uz:"Ota" },
+    { emoji:'👩', ar:'أُم', lat:"umm", uz:"Ona" },
+    { emoji:'👦', ar:'ابْن', lat:"ibn", uz:"O'g'il" },
+    { emoji:'👧', ar:'بِنْت', lat:"bint", uz:"Qiz" },
+    { emoji:'👴', ar:'جَدّ', lat:"jadd", uz:"Bobo" },
+    { emoji:'👵', ar:'جَدَّة', lat:"jadda", uz:"Buvi" },
+    { emoji:'👨‍👧', ar:'أَخ', lat:"akh", uz:"Aka/Uka" },
+    { emoji:'👩‍👧', ar:'أُخْت', lat:"ukht", uz:"Opa/Singil" },
+    { emoji:'💑', ar:'زَوْج', lat:"zawj", uz:"Er" },
+    { emoji:'👰', ar:'زَوْجَة', lat:"zawja", uz:"Xotin" },
+    { emoji:'👶', ar:'رَضِيع', lat:"radīʿ", uz:"Chaqaloq" },
+    { emoji:'🧒', ar:'طِفْل', lat:"ṭifl", uz:"Bola" },
+    { emoji:'👨‍🦱', ar:'رَجُل', lat:"rajul", uz:"Erkak" },
+    { emoji:'👩‍🦱', ar:'امْرَأَة', lat:"imraʾa", uz:"Ayol" },
+    { emoji:'🧑‍🤝‍🧑', ar:'صَدِيق', lat:"ṣadīq", uz:"Do'st" },
+    { emoji:'👨‍👦', ar:'وَالِد', lat:"wālid", uz:"Ota (e'tiborlı)" },
+    { emoji:'👨‍👩‍👧‍👦', ar:'عَائِلَة', lat:"ʿāʾila", uz:"Oila" },
+  ],
+  'Taom 🍽️': [
+    { emoji:'🍞', ar:'خُبْز', lat:"khubz", uz:"Non" },
+    { emoji:'💧', ar:'مَاء', lat:"mā'", uz:"Suv" },
+    { emoji:'🍚', ar:'أُرْز', lat:"urz", uz:"Guruch" },
+    { emoji:'🥩', ar:'لَحْم', lat:"laḥm", uz:"Go'sht" },
+    { emoji:'🐟', ar:'سَمَك', lat:"samak", uz:"Baliq" },
+    { emoji:'🥛', ar:'حَلِيب', lat:"ḥalīb", uz:"Sut" },
+    { emoji:'🧀', ar:'جُبْن', lat:"jubn", uz:"Pishloq" },
+    { emoji:'🍎', ar:'تُفَّاح', lat:"tuffāḥ", uz:"Olma" },
+    { emoji:'🍊', ar:'بُرْتُقَال', lat:"burtuqāl", uz:"Apelsin" },
+    { emoji:'☕', ar:'قَهْوَة', lat:"qahwa", uz:"Qahva" },
+    { emoji:'🍵', ar:'شَاي', lat:"shāy", uz:"Choy" },
+    { emoji:'🥗', ar:'سَلَطَة', lat:"salaṭa", uz:"Salat" },
+    { emoji:'🍌', ar:'مَوْزَة', lat:"mawza", uz:"Banan" },
+    { emoji:'🍇', ar:'عِنَب', lat:"ʿinab", uz:"Uzum" },
+    { emoji:'🍓', ar:'فِرَاوْلَة', lat:"firāwla", uz:"Quloq" },
+    { emoji:'🥕', ar:'جَزَر', lat:"jazar", uz:"Sabzi" },
+    { emoji:'🧅', ar:'بَصَل', lat:"basal", uz:"Piyoz" },
+    { emoji:'🥒', ar:'خِيَار', lat:"khiyār", uz:"Bodring" },
+    { emoji:'🍚', ar:'طَعَام', lat:"ṭaʿām", uz:"Ovqat" },
+    { emoji:'🥄', ar:'مِلْعَقَة', lat:"milʿaqa", uz:"Qoshiq" },
+    { emoji:'🍴', ar:'شَوْكَة', lat:"shawka", uz:"Vilka" },
+    { emoji:'🔪', ar:'سِكِّين', lat:"sikkīn", uz:"Pichoq" },
+    { emoji:'🍽️', ar:'صَحْن', lat:"saḥn", uz:"Plastinka" },
+    { emoji:'🍳', ar:'بَيْضَة', lat:"bayḍa", uz:"Tuxum" },
+  ],
+  'Rang 🎨': [
+    { emoji:'⬛', ar:'أَسْوَد', lat:"aswad", uz:"Qora" },
+    { emoji:'⬜', ar:'أَبْيَض', lat:"abyaḍ", uz:"Oq" },
+    { emoji:'🔴', ar:'أَحْمَر', lat:"aḥmar", uz:"Qizil" },
+    { emoji:'🔵', ar:'أَزْرَق', lat:"azraq", uz:"Ko'k" },
+    { emoji:'🟢', ar:'أَخْضَر', lat:"akhḍar", uz:"Yashil" },
+    { emoji:'🟡', ar:'أَصْفَر', lat:"aṣfar", uz:"Sariq" },
+    { emoji:'🟠', ar:'بُرْتُقَالِي', lat:"burtuqālī", uz:"To'q sariq" },
+    { emoji:'🟣', ar:'بَنَفْسَجِي', lat:"banafsajī", uz:"Binafsha" },
+    { emoji:'🩶', ar:'رَمَادِي', lat:"ramādī", uz:"Kulrang" },
+    { emoji:'🟤', ar:'بُنّي', lat:"bunnī", uz:"Jigarrang" },
+    { emoji:'💗', ar:'وَرْدِي', lat:"wardī", uz:"Pushti rang" },
+  ],
+  'Kunlar 📅': [
+    { emoji:'1️⃣', ar:'الْأَحَد', lat:"al-aḥad", uz:"Yakshanba" },
+    { emoji:'2️⃣', ar:'الْإِثْنَيْن', lat:"al-ithnayn", uz:"Dushanba" },
+    { emoji:'3️⃣', ar:'الثُّلَاثَاء', lat:"ath-thulāthāʾ", uz:"Seshanba" },
+    { emoji:'4️⃣', ar:'الْأَرْبِعَاء', lat:"al-arbiʿāʾ", uz:"Chorshanba" },
+    { emoji:'5️⃣', ar:'الْخَمِيس', lat:"al-khamīs", uz:"Payshanba" },
+    { emoji:'6️⃣', ar:'الْجُمُعَة', lat:"al-jumuʿa", uz:"Juma" },
+    { emoji:'7️⃣', ar:'السَّبْت', lat:"as-sabt", uz:"Shanba" },
+    { emoji:'📆', ar:'يَوْم', lat:"yawm", uz:"kun" },
+    { emoji:'🌅', ar:'صَبَاح', lat:"ṣabāḥ", uz:"Tong" },
+    { emoji:'☀️', ar:'ظُهْر', lat:"ẓuhr", uz:"Kunduzi" },
+    { emoji:'🌆', ar:'مَسَاء', lat:"masāʾ", uz:"Oqshom" },
+    { emoji:'🌙', ar:'لَيْل', lat:"layl", uz:"Kecha" },
+  ],
+  'Manzil 🏙️': [
+    { emoji:'🏠', ar:'بَيْت', lat:"bayt", uz:"Uy" },
+    { emoji:'🏫', ar:'مَدْرَسَة', lat:"madrasa", uz:"Maktab" },
+    { emoji:'🕌', ar:'مَسْجِد', lat:"masjid", uz:"Masjid" },
+    { emoji:'🏪', ar:'دُكَّان', lat:"dukkān", uz:"Do'kon" },
+    { emoji:'🏥', ar:'مُسْتَشْفَى', lat:"mustashfā", uz:"Shifoxona" },
+    { emoji:'🛣️', ar:'طَرِيق', lat:"ṭarīq", uz:"Yo'l" },
+    { emoji:'🌆', ar:'مَدِينَة', lat:"madīna", uz:"Shahar" },
+    { emoji:'🌳', ar:'حَدِيقَة', lat:"ḥadīqa", uz:"Bog'" },
+    { emoji:'🏤', ar:'مَكْتَب', lat:"maktab", uz:"Ofis/Jadval" },
+    { emoji:'🚌', ar:'محطة', lat:"maḥaṭṭa", uz:"Bekasi" },
+    { emoji:'✈️', ar:'مَطَار', lat:"maṭār", uz:"Aeroport" },
+    { emoji:'🏖️', ar:'شَاطِئ', lat:"shāṭiʾ", uz:"Plyaj" },
+    { emoji:'🏔️', ar:'جَبَل', lat:"jabal", uz:"Tog'" },
+    { emoji:'🏞️', ar:'طَبِيعَة', lat:"ṭabīʿa", uz:"Tabiat" },
+    { emoji:'🏛️', ar:'عمارة', lat:"ʿimāra", uz:"Bino" },
+  ],
+  'Maktab 📚': [
+    { emoji:'📖', ar:'كِتَاب', lat:"kitāb", uz:"Kitob" },
+    { emoji:'✏️', ar:'قَلَم', lat:"qalam", uz:"Qalam" },
+    { emoji:'📝', ar:'دَفْتَر', lat:"daftar", uz:"Daftar" },
+    { emoji:'📐', ar:'مسطرة', lat:"mistaṛa", uz:"Chiziq" },
+    { emoji:'🎒', ar:'حقيبة', lat:"ḥaqība", uz:"Sumka" },
+    { emoji:'👨‍🏫', ar:'مُعَلِّم', lat:"muʿallim", uz:"O'qituvchi" },
+    { emoji:'👩‍🎓', ar:'طَالِبَة', lat:"ṭāliba", uz:"Talaba (ayol)" },
+    { emoji:'👨‍🎓', ar:'طَالِب', lat:"ṭālib", uz:"Talaba (erkak)" },
+    { emoji:'🏫', ar:'فَصْل', lat:"faṣl", uz:"Sinf" },
+    { emoji:'🖊️', ar:'حِبْر', lat:"ḥibr", uz:"Sumi" },
+    { emoji:'📚', ar:'مَكْتَبَة', lat:"maktaba", uz:"Kutubxona" },
+    { emoji:'🔬', ar:'لَابْ', lat:"lāb", uz:"Laboratoriya" },
+  ],
+  'Hayvonlar 🐾': [
+    { emoji:'🐶', ar:'كَلْب', lat:"kalb", uz:"It" },
+    { emoji:'🐱', ar:'قِطَّة', lat:"qiṭṭa", uz:"Mushuk" },
+    { emoji:'🐭', ar:'فَأْر', lat:"faʾr", uz:"Sichqon" },
+    { emoji:'🐰', ar:'أَرْنَب', lat:"arnab", uz:"Quyon" },
+    { emoji:'🦊', ar:'ثَعْلَب', lat:"thaʿlab", uz:"Tulki" },
+    { emoji:'🐻', ar:'دُب', lat:"dubb", uz:"Ayiq" },
+    { emoji:'🦁', ar:'أَسَد', lat:"asad", uz:"Sher" },
+    { emoji:'🐯', ar:'نِمِر', lat:"nimr", uz:"Yo'lbars" },
+    { emoji:'🦁', ar:'نَمِر', lat:"nāmir", uz:"Leopard" },
+    { emoji:'🐘', ar:'فِيل', lat:"fīl", uz:"Fil" },
+    { emoji:'🦒', ar:'زَرَافَة', lat:"zarāfa", uz:"Jiraffa" },
+    { emoji:'🦓', ar:'حِمَار وَحْشِي', lat:"himār wḥashī", uz:"Zebra" },
+    { emoji:'🐄', ar:'بَقَرَة', lat:"baqara", uz:"Sigir" },
+    { emoji:'🐑', ar:'خَرُوف', lat:"kharūf", uz:"Qo'y" },
+    { emoji:'🐐', ar:'عَنْز', lat:"ʿanz", uz:"Echki" },
+    { emoji:'🐖', ar:'خِنْزِير', lat:"khanzīr", uz:"Cho'chqa" },
+    { emoji:'🐓', ar:'دَجَاجَة', lat:"dajāja", uz:"Tovuq" },
+    { emoji:'🐔', ar:'ديك', lat:"dīk", uz:"Xorus" },
+    { emoji:'🦅', ar:'نَسْر', lat:"nasr", uz:"Burgut" },
+    { emoji:'🦉', ar:'ب‎ومة', lat:"būma", uz:"Tov" },
+    { emoji:'🦆', ar:'بَطّ', lat:"baṭṭ", uz:"O'rdak" },
+    { emoji:'🐠', ar:'سَمَكَة', lat:"samaka", uz:"Baliqcha" },
+    { emoji:'🐢', ar:'سُلُحفَاة', lat:"suluḥfāʾ", uz:"Tashbaqа" },
+  ],
+  'Jismoniy faoliyat 💪': [
+    { emoji:'🚶', ar:'مَشَى', lat:"mashā", uz:"Yurish" },
+    { emoji:'🏃', ar:'رَكَضَ', lat:"rakada", uz:"Yugurish" },
+    { emoji:'🧗', ar:'تَسَلُّق', lat:"tasallaq", uz:"Tırmashma" },
+    { emoji:'🚴', ar:'رُكُوب', lat:"rukūb", uz:"Velosiped" },
+    { emoji:'⛹️', ar:'رَمْي', lat:"ramī", uz:"Tashlash" },
+    { emoji:'🤸', ar:'شَقْلَبَة', lat:"shaqlaba", uz:"Atalta" },
+    { emoji:'🏊', ar:'سِبَاحَة', lat:"sibāḥa", uz:"Suzish" },
+    { emoji:'🤾', ar:'قَفْز', lat:"qafz", uz:"Sakrash" },
+    { emoji:'⛷️', ar:'تَزَلُّج', lat:"tazalluj", uz:"Sirg'i oq" },
+    { emoji:'🏋️', ar:'رِفْع‌ الأثقال', lat:"rifʿ al-athqāl", uz:"Tortishma" },
+    { emoji:'🤼', ar:'صِرَاع', lat:"sirāʿ", uz:"Kurash" },
+  ],
+  'Sifat-xususiyat 🌟': [
+    { emoji:'✨', ar:'جَمِيل', lat:"jamīl", uz:"Chiroyi" },
+    { emoji:'⭐', ar:'رَائِع', lat:"rāʾiʿ", uz:"Ajoyib" },
+    { emoji:'❤️', ar:'حَسَن', lat:"ḥasan", uz:"Yaxshi" },
+    { emoji:'😔', ar:'سَيِّئ', lat:"sayyiʾ", uz:"Yomon" },
+    { emoji:'🔥', ar:'حَار', lat:"ḥār", uz:"Issiq" },
+    { emoji:'❄️', ar:'بَارِد', lat:"bārid", uz:"Sovuq" },
+    { emoji:'📏', ar:'طَويل', lat:"ṭawīl", uz:"Uzun" },
+    { emoji:'📏', ar:'قَصِير', lat:"qaṣīr", uz:"Qisqa" },
+    { emoji:'⚖️', ar:'ثَقِيل', lat:"thaqīl", uz:"Og'ir" },
+    { emoji:'🪶', ar:'خَفِيف', lat:"khafīf", uz:"Yengil" },
+    { emoji:'🌞', ar:'مُشرِق', lat:"mushriq", uz:"Yorug'" },
+    { emoji:'🌑', ar:'مُظْلِم', lat:"muẓlim", uz:"To'q" },
+    { emoji:'📢', ar:'عَالِي', lat:"ʿālī", uz:"Baland" },
+    { emoji:'🔇', ar:'هَادِي', lat:"hādī", uz:"Sokin" },
+    { emoji:'😊', ar:'سَعِيد', lat:"saʿīd", uz:"Masxara" },
+    { emoji:'😔', ar:'حَزِين', lat:"ḥazīn", uz:"Qayg'u" },
+    { emoji:'😠', ar:'غَاضِب', lat:"ghāḍib", uz:"Norozing" },
+    { emoji:'😨', ar:'خَائِف', lat:"khāʾif", uz:"Qo'rqoq" },
+  ],
+  'Raqamlar Yana 🔢': [
+    { emoji:'100', ar:'مِائَة', lat:"miʾa", uz:"Yuz" },
+    { emoji:'200', ar:'مِائَتَا', lat:"miʾatā", uz:"Ikki yuz" },
+    { emoji:'1000', ar:'أَلْف', lat:"alf", uz:"Ming" },
+    { emoji:'1000000', ar:'مِلْيُون', lat:"milyūn", uz:"Million" },
+    { emoji:'📊', ar:'رَقْم', lat:"raqm", uz:"Raqam" },
+    { emoji:'🔢', ar:'عَدَد', lat:"ʿadad", uz:"Sonli" },
+  ],
+  'Ish va Kasblar 💼': [
+    { emoji:'👨‍💼', ar:'مُوَظَّف', lat:"muwazzaf", uz:"Xodim" },
+    { emoji:'👩‍💻', ar:'مُبَرْمِج', lat:"mubarrmij", uz:"Dasturchi" },
+    { emoji:'🏥', ar:'طَبِيب', lat:"tabīb", uz:"Doktor" },
+    { emoji:'👩‍⚕️', ar:'مُمَرِّضَة', lat:"mumarrica", uz:"Hamshira" },
+    { emoji:'👨‍🍳', ar:'طَبَّاخ', lat:"tabbākh", uz:"Oshpaz" },
+    { emoji:'👷', ar:'عَامِل', lat:"ʿāmil", uz:"Ishchi" },
+    { emoji:'✈️', ar:'طَيَّار', lat:"tayyār", uz:"Uchuvchi" },
+    { emoji:'🚗', ar:'سَائِق', lat:"sāʾiq", uz:"Haydovchi" },
+    { emoji:'👨‍🏫', ar:'مُدَرِّس', lat:"mudarris", uz:"O'qituvchi" },
+    { emoji:'👨‍⚖️', ar:'قَاضِي', lat:"qāḍī", uz:"Sud" },
+    { emoji:'💇', ar:'حَلَّاق', lat:"hallāq", uz:"Sartarosh" },
+    { emoji:'🔧', ar:'سِبَاك', lat:"sibāk", uz:"Teskatchi" },
+    { emoji:'🏗️', ar:'مِهَنْدِس', lat:"mihandis", uz:"Muhandis" },
+    { emoji:'💰', ar:'مُحَاسِب', lat:"muhāsib", uz:"Buhgalter" },
+    { emoji:'📰', ar:'صَحَفِي', lat:"sahafī", uz:"Jurnalist" },
+  ],
+  'Kiyim va Poyabzal 👔': [
+    { emoji:'👕', ar:'قَمِيص', lat:"qamīs", uz:"Ko'ylak" },
+    { emoji:'👔', ar:'رِبْطَة', lat:"ribta", uz:"Galustan" },
+    { emoji:'👖', ar:'بِنْطَال', lat:"bintal", uz:"Shim" },
+    { emoji:'👗', ar:'فُسْتَان', lat:"fustān", uz:"Ko'ylak (ayol)" },
+    { emoji:'👚', ar:'بِلُوزَة', lat:"bilūza", uz:"Bluza" },
+    { emoji:'🧥', ar:'جَاكِت', lat:"jākit", uz:"Kurtka" },
+    { emoji:'🧤', ar:'قِفَّازات', lat:"qiffāzāt", uz:"Qo'lqop" },
+    { emoji:'👢', ar:'حِذَاء', lat:"hidhāʾ", uz:"Oyoq kiyim" },
+    { emoji:'👞', ar:'حِذَاء جِلْدِي', lat:"hidhāʾ jildī", uz:"Tuflya" },
+    { emoji:'👡', ar:'صَنْدَل', lat:"sandal", uz:"Sandal" },
+    { emoji:'🧣', ar:'وِشَاح', lat:"wishāh", uz:"Sharf" },
+    { emoji:'🎩', ar:'قُبَّعَة', lat:"qubbaʿa", uz:"Shlyapa" },
+    { emoji:'👜', ar:'حَقِيبَة', lat:"haqība", uz:"Sumka" },
+    { emoji:'⌚', ar:'سَاعَة', lat:"sāʿa", uz:"Soat" },
+    { emoji:'💍', ar:'خَاتِم', lat:"khātim", uz:"Uzuk" },
+  ],
+  'Sport va O\'yinlar ⚽': [
+    { emoji:'⚽', ar:'كُرَة قَدَم', lat:"kura qadam", uz:"Futbol" },
+    { emoji:'🏀', ar:'كُرَة سَلَّة', lat:"kura salla", uz:"Basketball" },
+    { emoji:'🎾', ar:'كُرَة مِضْرَب', lat:"kura midbab", uz:"Tennis" },
+    { emoji:'🏐', ar:'كُرَة طَائِرَة', lat:"kura tāʾira", uz:"Voleybol" },
+    { emoji:'⛳', ar:'غُولْف', lat:"ghulf", uz:"Golf" },
+    { emoji:'🏸', ar:'بَادِمِينْتُون', lat:"bādinmintūn", uz:"Badminton" },
+    { emoji:'🥊', ar:'مُلَاكَمَة', lat:"mulākama", uz:"Boks" },
+    { emoji:'🥋', ar:'جُودو', lat:"jūdū", uz:"Judo" },
+    { emoji:'🏊', ar:'سِبَاحَة', lat:"sibāḥa", uz:"Suzish" },
+    { emoji:'🚴', ar:'دَرَّاجَة', lat:"darrāja", uz:"Velosiped" },
+    { emoji:'🏃', ar:'رِيَاضَة', lat:"riyāḍa", uz:"Sport" },
+    { emoji:'🧘', ar:'يُوجَا', lat:"yūjā", uz:"Yoga" },
+    { emoji:'⛷️', ar:'تَزَحْلُق', lat:"tazahlluq", uz:"Surish" },
+    { emoji:'🏄', ar:'رُكُوب الْأَمْوَاج', lat:"rukūb al-amwāj", uz:"Surfinq" },
+    { emoji:'🎯', ar:'نِصَابَة', lat:"nisāba", uz:"Nishona" },
+  ],
+  'Jismiy Xususiyatlar 👤': [
+    { emoji:'👨', ar:'رَجُل', lat:"rajul", uz:"Erkak" },
+    { emoji:'👩', ar:'امْرَأَة', lat:"imraʾa", uz:"Ayol" },
+    { emoji:'👦', ar:'وَلَد', lat:"walad", uz:"O'g'il" },
+    { emoji:'👧', ar:'بِنْت', lat:"bint", uz:"Qiz" },
+    { emoji:'🧒', ar:'طِفْل', lat:"tifl", uz:"Bola" },
+    { emoji:'👴', ar:'شَيْخ', lat:"shaykh", uz:"Qariyb" },
+    { emoji:'👵', ar:'عَجُوز', lat:"ʿajūz", uz:"Cholg'a" },
+    { emoji:'💪', ar:'قَوِي', lat:"qawī", uz:"Kuchli" },
+    { emoji:'🦴', ar:'عَظْم', lat:"ʿazm", uz:"Suyak" },
+    { emoji:'👁️', ar:'عَيْن', lat:"ʿayn", uz:"Ko'z" },
+    { emoji:'👂', ar:'أُذُن', lat:"udhn", uz:"Quloq" },
+    { emoji:'👃', ar:'أَنْف', lat:"anf", uz:"Burun" },
+    { emoji:'👅', ar:'لِسَان', lat:"lisān", uz:"Til" },
+    { emoji:'🦷', ar:'سِنّ', lat:"sinn", uz:"Tish" },
+    { emoji:'❤️', ar:'قَلْب', lat:"qalb", uz:"Yurak" },
+  ],
+  'Talim Markazlari 🏫': [
+    { emoji:'🏫', ar:'مَدْرَسَة', lat:"madrasa", uz:"Maktab" },
+    { emoji:'🎓', ar:'جَامِعَة', lat:"jāmiʿa", uz:"Universitet" },
+    { emoji:'📚', ar:'مَكْتَبَة', lat:"maktaba", uz:"Kutubxona" },
+    { emoji:'🖊️', ar:'قِرْطَاسِيّ', lat:"qirtāsī", uz:"Qog'oz mahsuloti" },
+    { emoji:'📖', ar:'كِتَاب', lat:"kitāb", uz:"Kitob" },
+    { emoji:'📝', ar:'دِفْتَر', lat:"daftar", uz:"Daftar" },
+    { emoji:'✏️', ar:'قَلَم رَصَاص', lat:"qalam rasas", uz:"Qarandash" },
+    { emoji:'🖍️', ar:'أَلْوَان', lat:"alwān", uz:"Ranglar" },
+    { emoji:'📐', ar:'مسطرة', lat:"mistaṛa", uz:"Chiziq" },
+    { emoji:'📏', ar:'شَرِيط قِيَاس', lat:"sharīt qiyās", uz:"O'lchash lentalari" },
+    { emoji:'🔬', ar:'مِجْهَر', lat:"mijhar", uz:"Mikroskop" },
+    { emoji:'🔭', ar:'تِلِسْكُوب', lat:"tiliskūb", uz:"Teleskop" },
+    { emoji:'💻', ar:'حَاسُوب', lat:"ḥāsūb", uz:"Kompyuter" },
+    { emoji:'⌨️', ar:'لَوْحَة مِفَاتِيح', lat:"lawha mifātīh", uz:"Klaviatura" },
+    { emoji:'🖱️', ar:'فَأْرَة', lat:"faʾra", uz:"Sichqon (qurol)" },
+  ],
+  'Saharalar 🌍': [
+    { emoji:'🌍', ar:'عَالَم', lat:"ʿālam", uz:"Dunyo" },
+    { emoji:'🌎', ar:'قَارَّة', lat:"qārrä", uz:"Qita" },
+    { emoji:'🗺️', ar:'خَرِيطَة', lat:"khārīta", uz:"Xarita" },
+    { emoji:'🏔️', ar:'جَبَل', lat:"jabal", uz:"Tog'" },
+    { emoji:'🏜️', ar:'صَحْرَاء', lat:"saḥrāʾ", uz:"Cho'l" },
+    { emoji:'🌊', ar:'بَحْر', lat:"bahr", uz:"Dengiz" },
+    { emoji:'🏖️', ar:'شَاطِئ', lat:"shāṭiʾ", uz:"Plyaj" },
+    { emoji:'🏝️', ar:'جَزِيرَة', lat:"jazīra", uz:"Orol" },
+    { emoji:'🌴', ar:'نَخِيل', lat:"nakhīl", uz:"Palitra" },
+    { emoji:'🌲', ar:'غَابَة', lat:"ghāba", uz:"O'rmon" },
+    { emoji:'⛰️', ar:'تَلّ', lat:"tall", uz:"Tepa" },
+    { emoji:'🗻', ar:'بُركَان', lat:"burkān", uz:"Vulkan" },
+    { emoji:'💧', ar:'ينابيع', lat:"yanābīʿ", uz:"Manbalar" },
+    { emoji:'🌳', ar:'شَجَرَة', lat:"shajara", uz:"Daraxt" },
+    { emoji:'🌺', ar:'زَهْرَة', lat:"zahra", uz:"Gul" },
+  ],
+  'Ob-Hava ☀️': [
+    { emoji:'☀️', ar:'شَمْس', lat:"shams", uz:"Quyosh" },
+    { emoji:'🌤️', ar:'صَافٍ', lat:"sāf", uz:"Toza ob-hava" },
+    { emoji:'⛅', ar:'غَيْم', lat:"ghaym", uz:"Bulut" },
+    { emoji:'🌧️', ar:'مَطَر', lat:"matar", uz:"Yomg'in" },
+    { emoji:'⛈️', ar:'رَعْد', lat:"raʿd", uz:"Momaqaldiroq" },
+    { emoji:'❄️', ar:'ثَلْج', lat:"thalj", uz:"Qor" },
+    { emoji:'🌫️', ar:'ضَبَاب', lat:"ḍabāb", uz:"Tumanlik" },
+    { emoji:'💨', ar:'رِيح', lat:"rīh", uz:"Shamol" },
+    { emoji:'🌡️', ar:'دَرَجَة حَرَارَة', lat:"daraja harāra", uz:"Harorat" },
+    { emoji:'💧', ar:'رُطُوبَة', lat:"rutūba", uz:"Namlik" },
+    { emoji:'🌈', ar:'قَوْس قُزَح', lat:"qaws quzah", uz:"Kamalak" },
+    { emoji:'🌍', ar:'فَصْل', lat:"fasl", uz:"Fasl" },
+    { emoji:'🍂', ar:'خَرِيف', lat:"kharīf", uz:"Kuz" },
+    { emoji:'🌸', ar:'رَبِيع', lat:"rabīʿ", uz:"Bahor" },
+    { emoji:'❓', ar:'كِيْفَ الطَّقس؟', lat:"kayf al-taqas", uz:"Ob-hava qanday?" },
+  ],
+  'Xayvanoti Mahsulotlar 🥛': [
+    { emoji:'🥛', ar:'حَلِيب', lat:"ḥalīb", uz:"Sut" },
+    { emoji:'🧀', ar:'جُبْن', lat:"jubn", uz:"Pishloq" },
+    { emoji:'🍯', ar:'عَسَل', lat:"ʿasal", uz:"Asal" },
+    { emoji:'🥚', ar:'بَيْضَة', lat:"bayḍa", uz:"Tuxum" },
+    { emoji:'🍗', ar:'دَجَاج', lat:"dajāj", uz:"Tovuq go'shti" },
+    { emoji:'🍖', ar:'لَحْم', lat:"laḥm", uz:"Go'sht" },
+    { emoji:'🐟', ar:'سَمَك', lat:"samak", uz:"Baliq" },
+    { emoji:'🦞', ar:'يَرقَة البَحْر', lat:"yarqat al-bahr", uz:"Langust" },
+    { emoji:'🦐', ar:'جِمْبِري', lat:"jimbri", uz:"Qisqichbaqа" },
+    { emoji:'🦪', ar:'محار', lat:"muḥār", uz:"Chumoli" },
+    { emoji:'🧈', ar:'زُبْدَة', lat:"zubda", uz:"Sariyog'" },
+    { emoji:'🍚', ar:'أرز', lat:"urz", uz:"Guruch" },
+    { emoji:'🍞', ar:'خُبْز', lat:"khubz", uz:"Non" },
+    { emoji:'🥖', ar:'خُبْز فَرَنْسِي', lat:"khubz ranskī", uz:"Frantsuz non" },
+    { emoji:'🥐', ar:'كْرصُون', lat:"krūsān", uz:"Bulka" },
+  ],
+  'Kompyuter va Texnologiya 💾': [
+    { emoji:'💻', ar:'حَاسُوب', lat:"ḥāsūb", uz:"Kompyuter" },
+    { emoji:'⌨️', ar:'لَوْحَة مِفَاتِيح', lat:"lawha mifātīh", uz:"Klaviatura" },
+    { emoji:'🖱️', ar:'فَأْرَة', lat:"faʾra", uz:"Sichqon" },
+    { emoji:'🖨️', ar:'طَابِعَة', lat:"ṭābiʿa", uz:"Printer" },
+    { emoji:'💾', ar:'قُرْص صَلْب', lat:"qurs salb", uz:"Hard disk" },
+    { emoji:'📱', ar:'هَاتِف ذَكِي', lat:"hātif dhāki", uz:"Smartfon" },
+    { emoji:'📞', ar:'هَاتِف', lat:"hātif", uz:"Telefon" },
+    { emoji:'📲', ar:'رسائل', lat:"risāʾil", uz:"Xabarlar" },
+    { emoji:'⌚', ar:'سَاعَة ذَكِيَّة', lat:"sāʿa dhākiya", uz:"Smart soat" },
+    { emoji:'🎮', ar:'لُعْبَة فِيدْيُو', lat:"luʿba fīdyū", uz:"Videyo o'yin" },
+    { emoji:'🖥️', ar:'شَاشَة', lat:"shāsha", uz:"Ekran" },
+    { emoji:'⚙️', ar:'بَرْنَامِج', lat:"barnāmaj", uz:"Dastur" },
+    { emoji:'📡', ar:'قَمَر صِنَاعِي', lat:"qamar sināʿī", uz:"Sun'iy yo'ldosh" },
+    { emoji:'🔌', ar:'قَابِس', lat:"qābis", uz:"Vilka" },
+    { emoji:'🔋', ar:'بَطَّارِيَة', lat:"battāriya", uz:"Batareya" },
+  ],
+};
+
+const grammarData = [
+  {
+    tag: 'ASOSIY QOIDA',
+    title: 'Jins (Muannath / Muzakkar)',
+    desc: 'Arab tilida barcha otlar erkak (muzakkar) yoki ayol (muannath) jinsdadir. Ayol jinsidagi otlar odatda "ta\' marbuta" (ة) bilan tugaydi.',
+    ar: 'مُدَرِّس / مُدَرِّسَة',
+    uz: 'O\'qituvchi (er) / O\'qituvchi (ayol)'
+  },
+  {
+    tag: 'ANIQLIK',
+    title: 'Aniq va Noaniq',
+    desc: 'Aniqlik belgisi "ال" (al-) prefiksi orqali ifodalanadi. Noaniq holda tartib yo\'q — "kitob" shunchaki "كِتَاب" dir.',
+    ar: 'كِتَاب / الْكِتَاب',
+    uz: 'Kitob / O\'sha kitob'
+  },
+  {
+    tag: 'GAP TUZILISHI',
+    title: 'Fe\'l — Ot — To\'ldiruvchi',
+    desc: 'Klassik arab tilida gap tartibi odatda fe\'l-ot-to\'ldiruvchi (VSO). Ammo zamonaviy nutqda ot-fe\'l-to\'ldiruvchi (SVO) ham keng qo\'llaniladi.',
+    ar: 'ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَة',
+    uz: 'Bola maktabga ketdi'
+  },
+  {
+    tag: 'SHAXS OLMOSHLARI',
+    title: 'Men, Sen, U...',
+    desc: 'Arab tilida olmoshlar jinsi bo\'yicha ajraladi. "U (er)" va "U (ayol)" farqli so\'zlar bilan ifodalanadi.',
+    ar: 'أَنَا / أَنْتَ / أَنْتِ / هُوَ / هِيَ',
+    uz: 'Men / Sen (er) / Sen (ayol) / U (er) / U (ayol)'
+  },
+  {
+    tag: 'SON SHAKLI',
+    title: 'Ko\'plik (Jamʿ)',
+    desc: 'Arab tilida ko\'plik birin-ketin qo\'shimcha qo\'shish bilan emas, balki so\'z ichidagi unlilarni o\'zgartirish bilan hosil qilinadi. Bu "siniq ko\'plik" deyiladi.',
+    ar: 'كِتَاب → كُتُب',
+    uz: 'Kitob → Kitoblar'
+  },
+  {
+    tag: 'FE\'L ZAMONI',
+    title: 'Hozirgi va O\'tgan Zamon',
+    desc: 'O\'tgan zamon fe\'li asosga suffikslar qo\'shish, hozirgi zamon esa prefiks va suffikslar yordamida hosil qilinadi.',
+    ar: 'ذَهَبَ / يَذْهَبُ',
+    uz: 'Ketdi / Ketmoqda'
+  },
+  {
+    tag: 'HARAKATLAR',
+    title: 'Harakat Belgilari (Tashkil)',
+    desc: 'Arabcha yozuvda odatda unlilar yozilmaydi. Boshlang\'ich o\'quvchilar uchun unlilarni ko\'rsatuvchi "harakat belgilari" ishlatiladi.',
+    ar: 'كَتَبَ = ka-ta-ba',
+    uz: 'Yozdi (Harakat belgilari bilan)'
+  },
+  {
+    tag: 'FARQ',
+    title: 'Rasmiy va Lahja Arabi',
+    desc: 'Fusha (rasmiy arab tili) kitob, yangiliklar va Qur\'onda ishlatiladi. Lahja tillari esa har bir mamlakatda farqlanadi (Misr, Suriya, Saudiya va boshqalar).',
+    ar: 'الْفُصْحَى / الْعَامِّيَّة',
+    uz: 'Rasmiy arab tili / Lahja tili'
+  },
+  {
+    tag: 'SO\'Z TARTEZI',
+    title: 'Mudhaf (Genitive Construct)',
+    desc: 'Ikki yoki undan ortiq so\'z biriktirilganda, o\'rtada harakat o\'zgaradi. "Maktabning dars xonasi" — "دَرْسُ الْمَدْرَسَة".',
+    ar: 'دَرْسُ الْمَدْرَسَة',
+    uz: 'Maktabning dars xonasi'
+  },
+  {
+    tag: 'SIFAT-OT BIRLIKTI',
+    title: 'Sifat va Ot Moslashishi',
+    desc: 'Sifat doimiy ot bilan jins va sonni moslashtiriladi. "Uzun kitob" — "كِتَاب طَويل" — kitob erkak jinsida, shuning uchun sifat ham erkak jinsida.',
+    ar: 'كِتَاب طَويل / كِتَابَة طَويلَة',
+    uz: 'Uzun kitob (erkak) / Uzun yozuv (ayol)'
+  },
+  {
+    tag: 'SHAXS SUFIKSLAR',
+    title: 'Shaxs Sufikslar va Prefikslar',
+    desc: 'Arabchada shaxs almoshlari ko\'pincha prefikslash va suffiksash yo\'li bilan ifodalanadi. "Yozdim" — كَتَبْتُ (ketabt-u)',
+    ar: 'كَتَبْتُ / كَتَبْتِ / كَتَبْنَا / كَتَبْتُم',
+    uz: 'Yozdim / Yozding (ayol) / Yozzdik / Yozddingiz'
+  },
+  {
+    tag: 'QAFARANI HARFLAR',
+    title: 'To\'ldirmaydigan Harflar',
+    desc: 'Ba\'zi harflar (א, ي, و, ه) o\'zgaruvchan va bir so\'zning ichida farqli talaffuz va yozuvga ega bo\'lishi mumkin. Ularni aniq tushunish uchun ko\'p mashq kerak.',
+    ar: 'ع - ع - ع - ع (faqat shaklda farq)',
+    uz: 'Qo\'zigʿ harfi shakl o\'zgarishining misoli'
+  },
+  {
+    tag: 'NEGATIV VA INQUIRATIV',
+    title: 'Salbiy va Savoliy Shakl',
+    desc: 'Salbiy shaklda "لَا" (la) va savoliy shaklda "هَل" (hal) yoki "مَا" (mā) ishlatiladi.',
+    ar: 'هَل أَنْتَ عَرَبِي؟ / لاَ، أَنَا لَسْتُ عَرَبِيًا',
+    uz: 'Siz arab musiz? / Yo\'q, men arab emasman'
+  },
+];
+
+const dialogsData = [
+  {
+    title: 'Birinchi Uchrashish',
+    ar: 'اللقاء الأول',
+    lines: [
+      { speaker: 'Mohammad', ar: 'السَّلَامُ عَلَيْكُمْ', uz: 'Assalomu alaykum' },
+      { speaker: 'Ayesha', ar: 'وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّه وَبَرَكَاتُهُ', uz: 'Va alaykum assalom va rahmatullah va barakatuh' },
+      { speaker: 'Mohammad', ar: 'كَيْفَ حَالُكِ؟', uz: 'Ahvolingiz qanday?' },
+      { speaker: 'Ayesha', ar: 'الْحَمْدُ لِلَّهِ، أَنَا بِخَيْرٍ', uz: 'Alhamdulloh, men yaxshiman' },
+      { speaker: 'Mohammad', ar: 'مَا اسْمُكِ؟', uz: 'Ismingiz nima?' },
+      { speaker: 'Ayesha', ar: 'أَنَا أَيْشَة', uz: 'Men Ayesha' },
+    ]
+  },
+  {
+    title: 'Do\'konida Xarid',
+    ar: 'التسوق في السوق',
+    lines: [
+      { speaker: 'Xaridor', ar: 'كَمْ تَكْلِفُ هَذِهِ التُّفَّاحَة؟', uz: 'Bu olma qancha turadi?' },
+      { speaker: 'Sotuv', ar: 'مِائَة فِلْس', uz: 'Yuz fils' },
+      { speaker: 'Xaridor', ar: 'حَسَنًا، أُرِيدُ خَمْسَ تُفَّاحَات', uz: 'Yaxshi, besh olmа istayaman' },
+      { speaker: 'Sotuv', ar: 'سَتَمِائَة فِلْس', uz: 'Oltiyuz fils' },
+      { speaker: 'Xaridor', ar: 'هَلْ لَدَيْكِ مَاءٌ؟', uz: 'Suvingiz bormi?' },
+      { speaker: 'Sotuv', ar: 'نَعَمْ، هَذَا الْمَاءُ بِارِدٌ وَطَازَج', uz: 'Xa, bu suv sovuq va yangi' },
+    ]
+  },
+  {
+    title: 'Maktabda',
+    ar: 'في المدرسة',
+    lines: [
+      { speaker: 'Muallim', ar: 'صَبَاحُ الْخَيْرِ يَا أَطْفَالُ', uz: 'Xayrli tong bolalar' },
+      { speaker: 'Talabalar', ar: 'صَبَاحُ النُّورِ يَا أُسْتَاذ', uz: 'Xayrli tong o\'qituvchi' },
+      { speaker: 'Muallim', ar: 'اليَوْمَ سَنَدْرُسُ الْحُرُوفَ الْعَرَبِيَّة', uz: 'Bugun arab alifbosini o\'rganamiz' },
+      { speaker: 'Talaba (Layla)', ar: 'يَا أُسْتَاذ، هَذِهِ الْحُرُوفُ صَعِيبَة!', uz: 'O\'qituvchi, bu harflar qiyin!' },
+      { speaker: 'Muallim', ar: 'لاَ تَقْلَقِي يَا لَيْلَى، سَتُصْبِحِينَ مَاهِرَة بِالتَّمْرِينِ', uz: 'Tashvishlantmang Layla, mashq bilan mahir bo\'lasiz' },
+    ]
+  },
+  {
+    title: 'Restorandagi Suhbat',
+    ar: 'في المطعم',
+    lines: [
+      { speaker: 'Ofitsiant', ar: 'أَهْلاً وَسَهْلاً! مَرْحَبًا بِكُم', uz: 'Xush kelibsiz! Salom!' },
+      { speaker: 'Mehmon', ar: 'شُكْرًا لَكَ. مَاذَا تَنْصَحُنِي؟', uz: 'Rahmat. Nima maslahat berasiz?' },
+      { speaker: 'Ofitsiant', ar: 'الْفَلَافِلُ وَالْحُمُّصُ لَذِيذَان جِدًّا', uz: 'Falafel va g\'arbaharni juda mazaki' },
+      { speaker: 'Mehmon', ar: 'حَسَنًا، هَاتِ لِي فَلَافِلَ وَجُزْرَة وَخِيَار', uz: 'Yaxshi, menga falafel, sabzi va bodring keltiring' },
+      { speaker: 'Mehmon', ar: 'وَمَاذَا عَنِ الشَّرَابِ؟', uz: 'Ichimliklar haqida?.' },
+      { speaker: 'Ofitsiant', ar: 'عِنْدَنَا عَصِيرُ لَيْمُون وَشَاي بَارِدٌ', uz: 'Bizda limon sharbati va sovuq choy bor' },
+    ]
+  },
+];
+
+// =============================
+// STATE
+// ============================
+let learned = new Set(JSON.parse(localStorage.getItem('arabLearnedLetters') || '[]'));
+let currentLetter = null;
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizWrong = 0;
+let quizQuestions = [];
+let quizAnswered = false;
+let vocabCat = Object.keys(vocab)[0];
+
+// ============================
+// RENDER ALPHABET
+// ============================
+function renderAlphabet() {
+  const grid = document.getElementById('alphabetGrid');
+  grid.innerHTML = letters.map((l, i) => `
+    <div class="letter-card ${learned.has(i) ? 'learned' : ''}" onclick="openModal(${i})" ondblclick="toggleLearned(${i})" title="Bosganda aytiladi">
+      <div class="learned-badge">✓</div>
+      <div class="letter-main" onclick="event.stopPropagation(); speakArabic('${l.letter}')">${l.letter}</div>
+      <div class="letter-name">${l.name}</div>
+      <div class="letter-trans">${l.trans}</div>
+      <div class="letter-forms">
+        ${l.forms.map(f => `<span>${f}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function openModal(idx) {
+  currentLetter = idx;
+  const l = letters[idx];
+  document.getElementById('modalLetter').textContent = l.letter;
+  document.getElementById('modalName').textContent = l.name;
+  document.getElementById('modalTrans').textContent = `Talaffuz: ${l.trans} | ISO: ${l.iso}`;
+  document.getElementById('modalDesc').textContent = l.desc;
+  const labels = ['Boshida','O\'rtada','Oxirida','Alohida'];
+  document.getElementById('modalForms').innerHTML = l.forms.map((f, i) => `
+    <div class="modal-form-cell">
+      <div class="modal-form-arabic">${f}</div>
+      <div class="modal-form-label">${labels[i]}</div>
+    </div>
+  `).join('');
+  const btn = document.getElementById('modalLearnBtn');
+  btn.textContent = learned.has(idx) ? '✗ Bekor qilish' : '✓ O\'rganildi';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function markLearned() {
+  if (!currentLetter && currentLetter !== 0) return;
+  toggleLearned(currentLetter);
+  const btn = document.getElementById('modalLearnBtn');
+  btn.textContent = learned.has(currentLetter) ? '✗ Bekor qilish' : '✓ O\'rganildi';
+}
+
+function toggleLearned(idx) {
+  if (learned.has(idx)) learned.delete(idx); else learned.add(idx);
+  localStorage.setItem('arabLearnedLetters', JSON.stringify([...learned]));
+  renderAlphabet();
+  showToast(learned.has(idx) ? `${letters[idx].letter} — o'rganildi!` : `${letters[idx].letter} — bekor qilindi`);
+}
+
+function updateProgress() {
+  const pct = Math.round((learned.size / letters.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${pct}% o'rganildi`;
+}
+
+// ============================
+// RENDER PHRASES
+// ============================
+function renderPhrases() {
+  const grid = document.getElementById('phrasesGrid');
+  grid.innerHTML = phrases.map(p => `
+    <div class="phrase-card" onclick="speakArabic('${p.ar}')">
+      <div class="play-btn">▶</div>
+      <div class="phrase-category">${p.cat}</div>
+      <div class="phrase-arabic">${p.ar}</div>
+      <div class="phrase-trans">${p.trans}</div>
+      <div class="phrase-uz">${p.uz}</div>
+    </div>
+  `).join('');
+}
+
+// ============================
+// RENDER NUMBERS
+// ============================
+function renderNumbers() {
+  document.getElementById('numbersGrid').innerHTML = numbers.map(n => `
+    <div class="number-card" onclick="speakArabic('${n.name}')">
+      <div class="number-digit">${n.ar}</div>
+      <div class="number-western">${n.n}</div>
+      <div class="number-name">${n.name}</div>
+      <div class="number-uz">${n.uz}</div>
+    </div>
+  `).join('');
+}
+
+// ============================
+// RENDER VOCAB
+// ============================
+function renderVocabCats() {
+  const cats = Object.keys(vocab);
+  document.getElementById('vocabCats').innerHTML = cats.map(c => `
+    <button class="cat-btn ${c === vocabCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</button>
+  `).join('');
+}
+
+function selectCat(cat) {
+  vocabCat = cat;
+  renderVocabCats();
+  renderVocabWords();
+}
+
+function renderVocabWords() {
+  const words = vocab[vocabCat];
+  document.getElementById('vocabGrid').innerHTML = words.map(w => `
+    <div class="vocab-card" onclick="speakArabic('${w.ar}')">
+      <div class="vocab-emoji">${w.emoji}</div>
+      <div class="vocab-texts">
+        <div class="vocab-arabic">${w.ar}</div>
+        <div class="vocab-latin">${w.lat}</div>
+        <div class="vocab-uz">${w.uz}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================
+// RENDER GRAMMAR
+// ============================
+function renderGrammar() {
+  document.getElementById('grammarSection').innerHTML = grammarData.map(g => `
+    <div class="grammar-card">
+      <div class="grammar-title">${g.tag}</div>
+      <div class="grammar-heading">${g.title}</div>
+      <div class="grammar-desc">${g.desc}</div>
+      <div class="grammar-example">
+        <div class="grammar-arabic-ex">${g.ar}</div>
+        <div class="grammar-uz-ex">${g.uz}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================
+// RENDER DIALOGS
+// ============================
+function renderDialogs() {
+  const grid = document.getElementById('dialogGrid');
+  grid.innerHTML = dialogsData.map((d, idx) => `
+    <div class="dialog-card">
+      <div class="dialog-title">Dialog ${idx + 1}</div>
+      <div class="dialog-heading">${d.title}</div>
+      <div class="dialog-lines">
+        ${d.lines.map(line => `
+          <div class="dialog-line">
+            <div class="dialog-speaker">${line.speaker}</div>
+            <div class="dialog-arabic" onclick="speakArabic('${line.ar}')">${line.ar}</div>
+            <div class="dialog-uz">${line.uz}</div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="play-audio" onclick="speakArabic('${d.lines.map(l => l.ar).join(' ')}')">🔊 Butun dialogni eshiting</button>
+    </div>
+  `).join('');
+}
+
+// ===========================
+
+// ============================
+// NAV
+// ============================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'quiz') buildQuiz();
+}
+
+// ============================
+// SPEAK
+// ============================
+function speakArabic(text) {
+  if ('speechSynthesis' in window) {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'ar-SA';
+    utt.rate = 0.85;
+    speechSynthesis.speak(utt);
+  }
+}
+
+// ============================
+// TOAST
+// ============================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ============================
+// INIT
+// ============================
+renderAlphabet();
+renderPhrases();
+renderNumbers();
+renderVocabCats();
+renderVocabWords();
+renderGrammar();
+renderDialogs();
+</script>
+</body>
+</html>
